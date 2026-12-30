@@ -266,6 +266,10 @@ jobs:
           DEFCONFIG: ${{ steps.refs.outputs.defconfig }}
           UNIXNU_ROOT: ${{ github.workspace }}/UniXNU
         run: |
+          if [ -z "$UNIXNU_LAB_PASSWORD" ]; then
+            export UNIXNU_LAB_PASSWORD="password"
+            echo "::warning::UNIXNU_LAB_PASSWORD unset; using public default password 'password' for user 'unixnu'."
+          fi
           ./unixnu defconfig "$DEFCONFIG" -D ../device --os macos-27
           ./unixnu fetch --os macos-27
           if [ '${{ inputs.root_storage }}' = true ]; then
